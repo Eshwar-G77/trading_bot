@@ -1,0 +1,17 @@
+# Environments
+.env
+
+# Logs
+*.log
+trading_bot.log
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+venv/
+env/
+.venv/

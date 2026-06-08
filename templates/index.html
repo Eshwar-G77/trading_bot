@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <span class="neon-text">BINANCE</span> <span class="dim-text">FUTURES</span>
+            </div>
+            <div class="account-status">
+                <div class="status-indicator">
+                    <span id="conn-dot" class="dot red"></span>
+                    <span id="conn-text">Disconnected</span>
+                </div>
+                <div class="balance-display">
+                    <span class="dim-text">USDT Balance:</span>
+                    <span id="wallet-balance" class="balance-amount">0.00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            
+            <!-- Order Entry Panel -->
+            <section class="glass-panel order-panel">
+                <h2>Place Order</h2>
+                
+                <form id="order-form">
+                    <div class="form-group">
+                        <label>Symbol</label>
+                        <input type="text" id="symbol" value="BTCUSDT" required>
+                    </div>
+
+                    <div class="side-selector">
+                        <button type="button" class="side-btn buy active" data-side="BUY">Buy / Long</button>
+                        <button type="button" class="side-btn sell" data-side="SELL">Sell / Short</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Order Type</label>
+                        <select id="order-type">
+                            <option value="MARKET">Market</option>
+                            <option value="LIMIT">Limit</option>
+                            <option value="STOP">Stop Limit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" step="0.001" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group" id="price-group" style="display: none;">
+                        <label>Price (USDT)</label>
+                        <input type="number" id="price" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group" id="stop-price-group" style="display: none;">
+                        <label>Stop Price (USDT)</label>
+                        <input type="number" id="stop-price" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn buy-btn">
+                        Place Order
+                    </button>
+                </form>
+            </section>
+
+            <!-- Chart / Info Panel placeholder -->
+            <section class="glass-panel info-panel">
+                <div class="market-info">
+                    <h1 id="ticker-display">BTCUSDT</h1>
+                    <p class="dim-text">Futures Testnet</p>
+                </div>
+                <!-- In a real app, TradingView lightweight charts would go here -->
+                <div class="chart-placeholder">
+                    <div class="chart-animation">
+                        <div class="bar up" style="height: 40%"></div>
+                        <div class="bar down" style="height: 60%"></div>
+                        <div class="bar up" style="height: 80%"></div>
+                        <div class="bar up" style="height: 100%"></div>
+                        <div class="bar down" style="height: 50%"></div>
+                        <div class="bar up" style="height: 70%"></div>
+                        <div class="bar up" style="height: 90%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Log Panel -->
+            <section class="glass-panel log-panel">
+                <h2>Activity Log</h2>
+                <div id="log-container" class="log-container">
+                    <div class="log-entry system">
+                        <span class="time">System</span>
+                        <span class="message">UI Initialized. Connecting to Testnet...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Order History Panel -->
+            <section class="glass-panel history-panel">
+                <h2>Order History</h2>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Symbol</th>
+                                <th>Side</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Order ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Rows dynamically populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
